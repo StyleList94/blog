@@ -52,7 +52,7 @@ posts/             # Markdown posts with gray-matter frontmatter
 
 **Cache Components**: Enabled via `cacheComponents` in `next.config.ts`. Every post is prerendered by `generateStaticParams`; unknown slugs get the App Shell from `src/app/post/[slug]/loading.tsx`.
 
-**Build config** (`next.config.ts`): `reactCompiler` runs through Turbopack's Rust port, so no Babel plugin is needed. `experimental.useTypeScriptCli` is required for TypeScript 7 — without it `next build` skips type checking, since TS7 ships no JS compiler API.
+**Build config** (`next.config.ts`): `reactCompiler` runs through Turbopack's Rust port, so no Babel plugin is needed. `experimental.useTypeScriptCli` (on by default) type-checks with the project's own `tsc`. Don't set it to `false`: TypeScript 7 lacks the compiler API Next.js needs, so `next build` exits with an error.
 
 **Path alias**: `@/*` maps to `./src/*`
 
@@ -93,7 +93,7 @@ Route handlers are exempt from `import/prefer-default-export` — the framework 
 ## Gotchas
 
 - Must use `pnpm` (lockfile: `pnpm-lock.yaml`)
-- `@types/react` is pinned to `19.3.0` via `pnpm-workspace.yaml` `overrides` (and `package.json`) to keep a single copy across the Radix UI tree pulled in by `@stylelist94/nine-beauty-actress`. Bump the version in both places together; don't remove the override.
+- `@types/react` is pinned to `19.3.4` via `pnpm-workspace.yaml` `overrides` (and `package.json`) to keep a single copy across the Radix UI tree pulled in by `@stylelist94/nine-beauty-actress`. Bump the version in both places together; don't remove the override.
 - Post loading uses `base` to locate root `posts/`, `query: '?raw'`, and the matching Turbopack `type: 'text'` rule. Both bundlers return module namespaces with string `default` exports. Do not add `import: 'default'` to the eager glob: Turbopack 16.4 returns undefined for that selection in production. Validate generated post HTML/status as well as build success.
 - Reading the clock or request data in anything the layout renders drops **every** page out of the static shell. Keep such checks on the client — see `src/components/brand-link.tsx`.
 - Test async Server Components by calling them directly: `render(await Page())`. Rendering them through a parent fails in vitest.
