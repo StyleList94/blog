@@ -11,3 +11,5 @@ overrides:
   'tinypool@2': ^2.1.2
   # typescript-estree uses the minimatch() API, retained in the patched major.
   'minimatch@^10': ^11.0.1
+minimumReleaseAgeExclude:
+  - '@stylelist94/*'

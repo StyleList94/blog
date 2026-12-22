@@ -1,4 +1,5 @@
 {
+  "installCommand": "pnpm_config__auth='{\"https://npm.pkg.github.com\":{\"@stylelist94\":{\"authToken\":\"${GITHUB_PACKAGES_TOKEN}\"}}}' pnpm install",
   "github": {
     "silent": true
   }
